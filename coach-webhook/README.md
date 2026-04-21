@@ -1,6 +1,6 @@
 # Coach Webhook Server
 
-Simple Go-based webhook server for receiving Telegram bot events for Coach SaaS.
+Simple Go-based webhook server for receiving Telegram bot events for Coach.
 
 ## Features
 
@@ -18,8 +18,7 @@ Simple Go-based webhook server for receiving Telegram bot events for Coach SaaS.
 ### 1. Start the server (HTTP mode for testing)
 
 ```bash
-cd /root/.openclaw/workspace-coach/coach-webhook
-export PATH=$PATH:/usr/local/go/bin
+cd coach-webhook
 go run main.go
 ```
 
@@ -37,7 +36,7 @@ curl http://localhost:8080/health
 curl -X POST http://localhost:8080/webhook \
   -H "Content-Type: application/json" \
   -d '{
-    "url": "https://coach.bot.mxjxn.com/webhook",
+    "url": "https://your-domain.com/webhook",
     "message": {
       "message": {
         "text": "/coach",
@@ -52,7 +51,7 @@ curl -X POST http://localhost:8080/webhook \
 curl -X POST http://localhost:8080/webhook \
   -H "Content-Type: application/json" \
   -d '{
-    "url": "https://coach.bot.mxjxn.com/webhook",
+    "url": "https://your-domain.com/webhook",
     "message": {
       "callback_query": "view_goals",
       "user_id": 123456789
@@ -65,7 +64,7 @@ curl -X POST http://localhost:8080/webhook \
 curl -X POST http://localhost:8080/webhook \
   -H "Content-Type: application/json" \
   -d '{
-    "url": "https://coach.bot.mxjxn.com/webhook",
+    "url": "https://your-domain.com/webhook",
     "message": {
       "inline_query": {
         "query": "goals",
@@ -154,12 +153,12 @@ Response:
 ### 1. Generate self-signed certificate
 
 ```bash
-cd /root/.openclaw/workspace-coach/coach-webhook
+cd coach-webhook
 openssl req -newkey rsa:2048 \
   -keyout webhook.key \
   -out webhook.crt \
   -days 365 \
-  -subj "/CN=coach.bot.mxjxn.com"
+  -subj "/CN=your-domain.com"
 ```
 
 ### 2. Update main.go for HTTPS
@@ -200,11 +199,9 @@ coach-webhook/
 
 ## Architecture Context
 
-This webhook server is the **event receiving layer** for Coach SaaS. It:
+This webhook server is the **event receiving layer** for Coach. It:
 
 1. Receives events from Telegram Bot API
 2. Parses and routes events
 3. Logs all events for debugging
 4. Will forward events to Coach backend service (future)
-
-Full architecture: see `memory/coach-service-project.md`

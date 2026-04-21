@@ -10,7 +10,6 @@ An AI-powered task management system designed for people with ADHD and executive
 - **Daily Check-ins** - 3x per day (morning, midday, evening) via Telegram
 - **Web3 Authentication** - RainbowKit + wagmi for wallet-based login
 - **ENS Support** - Automatic ENS name resolution for user profiles
-- **SQLite Database** - Full CRUD operations for goals, tasks, and check-ins
 - **Next.js 15** - Modern React with App Router
 
 ## Architecture
@@ -18,10 +17,7 @@ An AI-powered task management system designed for people with ADHD and executive
 ```
 coach/
 ├── frontend/          # Next.js app (Web3 auth, dashboard)
-├── coach-webhook/     # Go webhook handler (future)
-├── AGENTS.md          # Agent routing configuration
-├── SOUL.md           # Coach agent personality
-└── migrate_phase1.sql # Database migrations
+└── coach-webhook/     # Go webhook handler
 ```
 
 ## Tech Stack
@@ -37,7 +33,6 @@ coach/
 ### Prerequisites
 
 - Node.js 18+
-- SQLite3
 - OpenClaw (for agent integration)
 - Telegram bot token
 
@@ -47,12 +42,6 @@ coach/
 cd frontend
 npm install
 npm run dev
-```
-
-### Database Setup
-
-```bash
-sqlite3 coach.db < migrate_phase1.sql
 ```
 
 ## Coach Agent
